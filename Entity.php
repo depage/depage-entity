@@ -52,6 +52,17 @@ abstract class Entity implements \JsonSerializable
     protected $types = [];
 
     /**
+     * Primary Key
+     *
+     * Names of the columns that identify the row. A subclass that is stored in
+     * a table declares them; the base class has no table, so the default is
+     * empty.
+     *
+     * @var array
+     */
+    protected static $primary = [];
+
+    /**
      * Dirty Data
      *
      * This array tracks which properties are dirty for saving.

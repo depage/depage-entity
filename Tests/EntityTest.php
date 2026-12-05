@@ -17,6 +17,21 @@ class TestEntity extends \Depage\Entity\Entity
 }
 
 /**
+ * an entity without a primary key
+ *
+ * The base class has no table and therefore no primary key, so a subclass that
+ * is not stored in a table must not have to declare one. Entity::__set() reads
+ * the property, which used to fail with "Access to undeclared static property"
+ * when the subclass left it out.
+ **/
+class TestEntityNoPrimary extends \Depage\Entity\Entity
+{
+    static protected $fields = [
+        "name" => "",
+    ];
+}
+
+/**
  * General tests for the entity base class.
  **/
 class EntityTest extends TestCase
@@ -125,6 +140,23 @@ class EntityTest extends TestCase
 
         $this->assertInstanceOf(TestEntity::class, $unserialized);
         $this->assertSame("sleepy", $unserialized->name);
+    }
+    // }}}
+    // {{{ testSetWithoutPrimary()
+    /**
+     * @brief testSetWithoutPrimary
+     *
+     * An entity that is not stored in a table has no primary key. Setting a
+     * field must not require one.
+     *
+     * @return  void
+     */
+    public function testSetWithoutPrimary()
+    {
+        $entity = new TestEntityNoPrimary();
+        $entity->name = "test";
+
+        $this->assertSame("test", $entity->name);
     }
     // }}}
 }
