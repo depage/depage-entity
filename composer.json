@@ -11,14 +11,18 @@
     "require": {
         "php": " >= 5.3"
     },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5"
+    },
     "autoload": {
-        "psr-4": { "Depage\\Entity\\": "" }
+        "psr-4": {
+            "Depage\\Entity\\": ""
+        }
     },
     "support": {
         "email": "info@depage.net",
         "source": "https://github.com/depage/depage-entity",
         "issues": "https://github.com/depage/depage-entity/issues"
-
     },
     "time": "2014-10-16",
     "license": [
